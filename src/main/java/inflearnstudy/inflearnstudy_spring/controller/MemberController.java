@@ -18,6 +18,9 @@ public class MemberController {
     @Autowired
     public MemberController(MemberService memberService) {
         this.memberService = memberService;
+//        System.out.println("memberService's class = " + memberService.getClass());
+        // AOP가 어떻게 동작하는지 알아보기 위해 클래스를 찍어봄
+        // "프록시"라는 가짜 스프링 빈을 앞단에 세우고 프록시에서 joinPoint.proceed()가 호출되면 그때 진짜 스프링 빈이 나타나서 일을 수행함
     }
 
     @GetMapping("/members/new")

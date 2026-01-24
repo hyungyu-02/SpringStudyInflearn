@@ -1,9 +1,7 @@
 package inflearnstudy.inflearnstudy_spring.service;
 
 import inflearnstudy.inflearnstudy_spring.domain.Member;
-import inflearnstudy.inflearnstudy_spring.repository.MemberRepository;
 import inflearnstudy.inflearnstudy_spring.repository.MemoryMemberRepository;
-import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;

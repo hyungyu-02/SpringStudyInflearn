@@ -2,8 +2,10 @@ package inflearnstudy.inflearnstudy_spring;
 
 import inflearnstudy.inflearnstudy_spring.aop.TimeTraceAop;
 import inflearnstudy.inflearnstudy_spring.repository.*;
+import inflearnstudy.inflearnstudy_spring.repository.post.PostRepository;
 import inflearnstudy.inflearnstudy_spring.repository.product.ProductRepository;
 import inflearnstudy.inflearnstudy_spring.service.MemberService;
+import inflearnstudy.inflearnstudy_spring.service.PostService;
 import inflearnstudy.inflearnstudy_spring.service.ProductService;
 import jakarta.persistence.EntityManager;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,11 +19,13 @@ public class SpringConfig {
 
     private final MemberRepository memberRepository;
     private final ProductRepository productRepository;
+    private final PostRepository postRepository;
 
     @Autowired
-    public SpringConfig(MemberRepository memberRepository, ProductRepository productRepository) {
+    public SpringConfig(MemberRepository memberRepository, ProductRepository productRepository, PostRepository postRepository) {
         this.memberRepository = memberRepository;
         this.productRepository = productRepository;
+        this.postRepository = postRepository;
     }
 
     @Bean
@@ -32,6 +36,11 @@ public class SpringConfig {
     @Bean
     public ProductService productService() {
         return new ProductService(productRepository);
+    }
+
+    @Bean
+    public PostService postService() {
+        return new PostService(postRepository);
     }
 
 //    @Bean
